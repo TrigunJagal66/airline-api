@@ -1,0 +1,23 @@
+# Virtual Environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables (SECRET)
+.env
+.env.docker
+
+# Database
+*.db
+test.db
+
+# Docker
+.dockerignore
+
+# OS files
+.DS_Store
+
+# Alembic cache
+alembic/versions/__pycache__/

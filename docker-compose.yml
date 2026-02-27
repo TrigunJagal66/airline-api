@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:15
+    container_name: airline_db
+    environment:
+      POSTGRES_DB: airline_db
+      POSTGRES_USER: airline
+      POSTGRES_PASSWORD: airline
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: .
+    container_name: airline_backend
+    env_file:
+      - .env.docker
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:
